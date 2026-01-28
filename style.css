@@ -1,0 +1,323 @@
+/* CSS Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* CSS Variables */
+:root {
+  --primary: hsl(180, 29%, 50%);
+  --background: hsl(180, 52%, 96%);
+  --gray-400: hsl(180, 8%, 52%);
+  --green-900: hsl(180, 14%, 20%);
+  --white: hsl(0, 0%, 100%);
+  --filter-tablets: hsl(180, 31%, 95%);
+}
+
+body {
+  font-family: 'League Spartan', sans-serif;
+  font-size: 15px;
+  background-color: var(--background);
+  color: var(--green-900);
+  min-height: 100vh;
+}
+
+/* Header */
+.header {
+  background-color: var(--primary);
+  background-image: url('./images/bg-header-desktop.svg');
+  background-size: cover;
+  background-position: center;
+  height: 156px;
+  width: 100%;
+}
+
+@media (max-width: 768px) {
+  .header {
+    background-image: url('./images/bg-header-mobile.svg');
+    height: 156px;
+  }
+}
+
+/* Container */
+.container {
+  max-width: 1110px;
+  margin: 0 auto;
+  padding: 0 24px;
+  position: relative;
+}
+
+/* Filter Bar */
+.filter-bar {
+  background-color: var(--white);
+  border-radius: 5px;
+  padding: 20px 24px;
+  margin-top: -36px;
+  margin-bottom: 40px;
+  box-shadow: 0 10px 20px rgba(91, 164, 164, 0.2);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16px;
+}
+
+.filter-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  flex: 1;
+}
+
+.filter-tag {
+  display: flex;
+  align-items: center;
+  background-color: var(--filter-tablets);
+  border-radius: 4px;
+  overflow: hidden;
+}
+
+.filter-tag-name {
+  padding: 8px 10px;
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 13px;
+}
+
+.filter-tag-remove {
+  background-color: var(--primary);
+  border: none;
+  padding: 8px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background-color 0.2s;
+}
+
+.filter-tag-remove:hover {
+  background-color: var(--green-900);
+}
+
+.filter-tag-remove img {
+  width: 14px;
+  height: 14px;
+}
+
+.clear-btn {
+  background: none;
+  border: none;
+  color: var(--gray-400);
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  padding: 8px;
+  transition: color 0.2s;
+  text-decoration: underline;
+}
+
+.clear-btn:hover {
+  color: var(--primary);
+}
+
+/* Job Listings */
+.job-listings {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+  padding-bottom: 40px;
+}
+
+.job-card {
+  background-color: var(--white);
+  border-radius: 5px;
+  padding: 32px 40px;
+  box-shadow: 0 5px 15px rgba(91, 164, 164, 0.15);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  position: relative;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.job-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(91, 164, 164, 0.25);
+}
+
+.job-card.featured::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 5px;
+  background-color: var(--primary);
+  border-radius: 5px 0 0 5px;
+}
+
+.job-card-content {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  flex: 1;
+}
+
+.job-logo {
+  width: 88px;
+  height: 88px;
+  flex-shrink: 0;
+}
+
+.job-logo img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.job-info {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.job-header {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.job-company {
+  color: var(--primary);
+  font-weight: 700;
+  font-size: 14px;
+}
+
+.job-badges {
+  display: flex;
+  gap: 8px;
+}
+
+.badge {
+  padding: 6px 10px;
+  border-radius: 12px;
+  font-weight: 700;
+  font-size: 11px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.badge-new {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+.badge-featured {
+  background-color: var(--green-900);
+  color: var(--white);
+}
+
+.job-position {
+  font-weight: 700;
+  font-size: 18px;
+  color: var(--green-900);
+  cursor: pointer;
+  transition: color 0.2s;
+}
+
+.job-position:hover {
+  color: var(--primary);
+}
+
+.job-meta {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  color: var(--gray-400);
+  font-size: 15px;
+  flex-wrap: wrap;
+}
+
+.job-meta-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.job-meta-item::after {
+  content: '•';
+  margin-left: 8px;
+}
+
+.job-meta-item:last-child::after {
+  display: none;
+}
+
+.job-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 16px;
+  align-items: center;
+}
+
+.tag {
+  background-color: var(--filter-tablets);
+  color: var(--primary);
+  padding: 8px 10px;
+  border-radius: 4px;
+  font-weight: 700;
+  font-size: 13px;
+  cursor: pointer;
+  transition: background-color 0.2s, color 0.2s;
+  border: none;
+  font-family: 'League Spartan', sans-serif;
+}
+
+.tag:hover {
+  background-color: var(--primary);
+  color: var(--white);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .container {
+    padding: 0 16px;
+  }
+
+  .filter-bar {
+    padding: 16px 20px;
+    margin-top: -24px;
+    margin-bottom: 56px;
+  }
+
+  .job-card {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 32px 24px 24px;
+    gap: 16px;
+  }
+
+  .job-card-content {
+    width: 100%;
+    gap: 16px;
+    border-bottom: 1px solid var(--gray-400);
+    padding-bottom: 16px;
+  }
+
+  .job-logo {
+    width: 48px;
+    height: 48px;
+    margin-top: -48px;
+  }
+
+  .job-tags {
+    width: 100%;
+  }
+
+  .job-meta {
+    font-size: 14px;
+  }
+}
+
